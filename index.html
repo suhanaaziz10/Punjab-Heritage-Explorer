@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punjab Heritage Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+</style>
+</head>
+<body>
+  <nav>
+    <h2> Punjab Heritage</h2>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="places.html">Places</a>
+      <a href="planner.html">Planner</a>
+    </div>
+  </nav>
+  <header class="hero">
+  <img id="heroImg" src= "ismanoor-mosque-4432476_1920.jpg" style="width:100%; height:450px; object-fit:cover;">
+  <div class="hero-text">
+    <span class="badge">Punjab, Pakistan</span>
+    <h1>Explore Punjab's Heritage</h1>
+    <p>From Lahore Fort to Noor Mahal, explore 100+ years of Punjab's rich history in one place.</p>
+    <div style="display:flex; gap:12px; justify-content:center;">
+      <a href="places.html"><button>Explore Places →</button></a>
+      <a href="planner.html"><button class="btn-white">Plan Trip</button></a>
+    </div>
+  </div>
+</header>
+  <section style="padding:30px 40px;">
+    <h2 style="margin-bottom:16px;">Popular Cities</h2>
+    <div class="cards">
+     <div class="card" onclick="goToCity('Lahore')" style="cursor:pointer;"><div class="card-body"><h3>Lahore</h3><p>Mughal history, Badshahi Mosque, Lahore Fort.</p><span>12 Places</span></div></div>
+<div class="card" onclick="goToCity('Kasur')" style="cursor:pointer;"><div class="card-body"><h3>Kasur</h3><p>Bulleh Shah Shrine, Changa Manga Forest.</p><span>5 Places</span></div></div>
+<div class="card" onclick="goToCity('Sheikhupura')" style="cursor:pointer;"><div class="card-body"><h3>Sheikhupura</h3><p>Hiran Minar, Sheikhupura Fort.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Nankana Sahib')" style="cursor:pointer;"><div class="card-body"><h3>Nankana Sahib</h3><p>Birthplace of Guru Nanak.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Bahawalpur')" style="cursor:pointer;"><div class="card-body"><h3>Bahawalpur</h3><p>Noor Mahal, Derawar Fort, Nawabi history.</p><span>9 Places</span></div></div>
+<div class="card" onclick="goToCity('Bahawalnagar')" style="cursor:pointer;"><div class="card-body"><h3>Bahawalnagar</h3><p>Marot Fort, Cholistan heritage.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Rahim Yar Khan')" style="cursor:pointer;"><div class="card-body"><h3>Rahim Yar Khan</h3><p>Uch Sharif, Bibi Jawindi Tomb.</p><span>5 Places</span></div></div>
+<div class="card" onclick="goToCity('Multan')" style="cursor:pointer;"><div class="card-body"><h3>Multan</h3><p>City of Saints, Multan Fort, Shrines.</p><span>9 Places</span></div></div>
+<div class="card" onclick="goToCity('Lodhran')" style="cursor:pointer;"><div class="card-body"><h3>Lodhran</h3><p>Awais Khagga Shrine, Dunyapur Bazaar.</p><span>2 Places</span></div></div>
+<div class="card" onclick="goToCity('Vehari')" style="cursor:pointer;"><div class="card-body"><h3>Vehari</h3><p>Mailsi Siphon, Burewala Mosque.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Khanewal')" style="cursor:pointer;"><div class="card-body"><h3>Khanewal</h3><p>Tulamba Fort, Kabirwala Shrine.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Faisalabad')" style="cursor:pointer;"><div class="card-body"><h3>Faisalabad</h3><p>Clock Tower, British heritage.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Jhang')" style="cursor:pointer;"><div class="card-body"><h3>Jhang</h3><p>Heer Ranjha Tomb, Sultan Bahu Shrine.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Toba Tek Singh')" style="cursor:pointer;"><div class="card-body"><h3>Toba Tek Singh</h3><p>Kamalia Fort, Gojra Station.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Chiniot')" style="cursor:pointer;"><div class="card-body"><h3>Chiniot</h3><p>Omar Hayat Mahal, Woodwork.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Gujranwala')" style="cursor:pointer;"><div class="card-body"><h3>Gujranwala</h3><p>Clock Tower, Eminabad Gurdwara.</p><span>5 Places</span></div></div>
+<div class="card" onclick="goToCity('Gujrat')" style="cursor:pointer;"><div class="card-body"><h3>Gujrat</h3><p>Shah Daula Shrine, Gujrat Fort.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Sialkot')" style="cursor:pointer;"><div class="card-body"><h3>Sialkot</h3><p>Iqbal Manzil, Sialkot Fort.</p><span>5 Places</span></div></div>
+<div class="card" onclick="goToCity('Narowal')" style="cursor:pointer;"><div class="card-body"><h3>Narowal</h3><p>Kartarpur Sahib, Shakargarh Fort.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Hafizabad')" style="cursor:pointer;"><div class="card-body"><h3>Hafizabad</h3><p>Hafizabad Fort, Pindi Bhattian Shrine.</p><span>2 Places</span></div></div>
+<div class="card" onclick="goToCity('Mandi Bahauddin')" style="cursor:pointer;"><div class="card-body"><h3>Mandi Bahauddin</h3><p>Phalia Old City, Gurdwara.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Rawalpindi')" style="cursor:pointer;"><div class="card-body"><h3>Rawalpindi</h3><p>Taxila Museum, Gandhara.</p><span>6 Places</span></div></div>
+<div class="card" onclick="goToCity('Murree')" style="cursor:pointer;"><div class="card-body"><h3>Murree</h3><p>Mall Road, Patriata, British era.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Attock')" style="cursor:pointer;"><div class="card-body"><h3>Attock</h3><p>Attock Fort, Panja Sahib.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Chakwal')" style="cursor:pointer;"><div class="card-body"><h3>Chakwal</h3><p>Katas Raj Temples, Kallar Kahar.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Talagang')" style="cursor:pointer;"><div class="card-body"><h3>Talagang</h3><p>Talagang Fort, Lawa Shrine.</p><span>2 Places</span></div></div>
+<div class="card" onclick="goToCity('Jhelum')" style="cursor:pointer;"><div class="card-body"><h3>Jhelum</h3><p>Rohtas Fort, Khewra Salt Mine.</p><span>5 Places</span></div></div>
+<div class="card" onclick="goToCity('Sargodha')" style="cursor:pointer;"><div class="card-body"><h3>Sargodha</h3><p>Bhera Old City, Kirana Hills.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Khushab')" style="cursor:pointer;"><div class="card-body"><h3>Khushab</h3><p>Soon Valley, Uchhali Lake.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Mianwali')" style="cursor:pointer;"><div class="card-body"><h3>Mianwali</h3><p>Kalabagh Fort, Isakhel Fort.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Bhakkar')" style="cursor:pointer;"><div class="card-body"><h3>Bhakkar</h3><p>Mankera Fort, Bhakkar Fort.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Sahiwal')" style="cursor:pointer;"><div class="card-body"><h3>Sahiwal</h3><p>Harappa Ruins, 5000 Years Old.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Okara')" style="cursor:pointer;"><div class="card-body"><h3>Okara</h3><p>Depalpur Fort, Renala Shrine.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Pakpattan')" style="cursor:pointer;"><div class="card-body"><h3>Pakpattan</h3><p>Baba Farid Shrine, Old City.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Dera Ghazi Khan')" style="cursor:pointer;"><div class="card-body"><h3>Dera Ghazi Khan</h3><p>Fort Munro, Sakhi Sarwar Shrine.</p><span>4 Places</span></div></div>
+<div class="card" onclick="goToCity('Rajanpur')" style="cursor:pointer;"><div class="card-body"><h3>Rajanpur</h3><p>Rajanpur Fort, Jampur Shrine.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Layyah')" style="cursor:pointer;"><div class="card-body"><h3>Layyah</h3><p>Layyah Fort, Karor Lal Esan.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Muzaffargarh')" style="cursor:pointer;"><div class="card-body"><h3>Muzaffargarh</h3><p>Muzaffargarh Fort, Alipur Shrine.</p><span>3 Places</span></div></div>
+<div class="card" onclick="goToCity('Taunsa')" style="cursor:pointer;"><div class="card-body"><h3>Taunsa</h3><p>Taunsa Barrage, Taunsa Fort.</p><span>2 Places</span></div></div>
+<div class="card" onclick="goToCity('Kot Addu')" style="cursor:pointer;"><div class="card-body"><h3>Kot Addu</h3><p>Kot Addu Fort, Kot Addu Shrine.</p><span>2 Places</span></div></div>
+  </section>
+
+  <section class="form-box">
+    <h3>Create Account</h3>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email Address">
+    <div style="position:relative;">
+ <input id="password" type="password" placeholder="Password" style="width:100%; padding:12px; margin:8px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;">
+
+<label style="display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer; margin:2px 0 10px 4px;">
+  <input type="checkbox" id="showCheck" onclick="togglePass()" style="width:16px; height:16px; cursor:pointer;"> Show Password
+</label>
+<script>
+function togglePass() {
+  const p = document.getElementById("password");
+  const check = document.getElementById("showPass");
+  if (check.checked) {
+    p.type = "text";
+  } else {
+    p.type = "password";
+  }
+}
+  function goToCity(city) {
+  window.location.href = 'places.html?city=' + city;
+  }
+</script>
+</body>
+</html>

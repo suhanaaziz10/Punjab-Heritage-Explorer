@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Your Trip - Punjab Travel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{ background:#f5f0e8; margin:0; font-family:Arial, sans-serif; }
+  .navbar{ background:#6B0F1A; color:white; padding:15px 25px; display:flex; justify-content:space-between; align-items:center; }
+  .navbar a{ color:white; text-decoration:none; margin-left:20px; }
+  .planner-page{ max-width:650px; margin:30px auto; padding:0 15px; }
+  .planner-form{ background:white; padding:25px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.12); border:1px solid #e5d9c8; }
+  .planner-form label{ display:block; font-weight:bold; margin:12px 0 6px; }
+  .planner-form select, .planner-form input{ width:100%; padding:12px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box; font-size:15px; background:#fff; }
+  .planner-form button{ width:100%; padding:13px; margin-top:18px; background:#6B0F1A; color:white; border:none; border-radius:8px; font-size:16px; cursor:pointer; }
+  .map-btn{ display:block; text-align:center; margin-top:12px; padding:11px; background:#1a7a3a; color:white; text-decoration:none; border-radius:8px; font-weight:bold; }
+  #result{ margin-top:20px; background:#fff8ee; padding:15px; border-radius:8px; border:1px solid #f0dfc0; }
+  footer{ text-align:center; padding:20px; color:#777; }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo"><b>Punjab Travel</b></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="planner.html">Planner</a>
+    <a href="destinations.html">Destinations</a>
+  </nav>
+</header>
+
+<main class="planner-page">
+  <h1>Plan Your Trip</h1>
+  <p>Plan your journey - Select City, Days and Budget to create your perfect trip.</p>
+
+  <div class="planner-form">
+    <label>City (Destination)</label>
+    <select id="city">
+      <option>Lahore</option><option>Murree</option><option>Bahawalpur</option><option>Multan</option><option>Faisalabad</option><option>Islamabad</option><option>Rawalpindi</option><option>Gujranwala</option><option>Sialkot</option><option>Sargodha</option><option>Cholistan</option><option>Kasur</option><option>Sheikhupura</option><option>Nankana Sahib</option><option>Chiniot</option><option>Jhang</option><option>Toba Tek Singh</option><option>Gujrat</option><option>Narowal</option><option>Hafizabad</option><option>Mandi Bahauddin</option><option>Attock</option><option>Chakwal</option><option>Jhelum</option><option>Khanewal</option><option>Lodhran</option><option>Vehari</option><option>Bahawalnagar</option><option>Rahim Yar Khan</option><option>Dera Ghazi Khan</option><option>Rajanpur</option><option>Layyah</option><option>Layyah</option><option>Muzaffargarh</option><option>Kot Addu</option><option>Khushab</option><option>Mianwali</option><option>Bhakkar</option><option>Sahiwal</option><option>Okara</option><option>Pakpattan</option>
+    </select>
+
+    <label>Starting Location</label>
+    <select id="startLocation">
+      <option>Bahawalpur</option><option>Lahore</option><option>Multan</option><option>Faisalabad</option><option>Rawalpindi</option><option>Islamabad</option><option>Gujranwala</option><option>Sialkot</option><option>Sargodha</option><option>Murree</option><option>Cholistan</option><option>Kasur</option><option>Sahiwal</option><option>Okara</option><option>Layyah</option>
+    </select>
+
+    <label>Days</label>
+    <input id="days" type="number" value="2" min="1" max="10">
+
+    <label>Budget (Rs)</label>
+    <input id="budget" type="number" value="5000">
+
+    <label>Travel Mode</label>
+    <select id="travelMode">
+      <option>Bus</option>
+      <option>Car</option>
+      <option>Train</option>
+      <option>Bike</option>
+      <option>Van</option>
+    </select>
+
+    <label>Start Time</label>
+    <input id="startTime" type="time" value="09:00">
+
+    <button onclick="makePlan()">Make My Plan</button>
+
+    <div id="result"></div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Punjab Travel</p>
+</footer>
+
+<script>
+const places = {
+  "Murree": ["Mall Road, Murree - Shopping & Food Street", "Patriata Chair Lift & New Murree", "Kashmir Point & Pindi Point - View Points", "Ayubia National Park & Pipeline Track", "Bhurban - Pearl Continental & Golf Club"],
+  "Lahore": ["Badshahi Mosque - Old mosque in Lahore", "Lahore Fort - Famous historical fort", "Shalimar Garden - Beautiful garden", "Wazir Khan Mosque - Old mosque in the city", "Lahore Museum - Museum of old things", "Minar-e-Pakistan - Famous tower of Lahore", "Liberty Market - Shopping market", "Food Street - Famous food street"],
+  "Bahawalpur": ["Noor Mahal - Royal Palace", "Derawar Fort & Cholistan Desert", "Lal Suhanra National Park", "Bahawalpur Museum & Central Library", "SS World Park & Food Street"],
+  "Multan": ["Shrine of Bahauddin Zakariya", "Ghanta Ghar & Hussain Agahi Bazaar", "Multan Fort & Qasim Bagh", "Chenab River & Shah Shams Park", "Mango Gardens & Local Sohan Halwa Shops"],
+  "Islamabad": ["Faisal Mosque - Pakistan's Largest Mosque", "Daman-e-Koh & Margalla Hills", "Pakistan Monument & Lok Virsa Museum", "Centaurus Mall & F-7 Markaz Food Street", "Rawal Lake & Lake View Park"],
+  "Faisalabad": ["Clock Tower & 8 Bazaars", "Jinnah Garden & Company Bagh", "Lyallpur Museum", "Chenab Club & Food Street", "Gatwala Forest Park"],
+  "Rawalpindi": ["Raja Bazaar - Old City Market", "Ayub National Park", "Rawal Lake & Jinnah Park", "Saddar Bazaar - Shopping", "Muree Road Food Street"],
+  "Cholistan": ["Derawar Fort - Desert Fort", "Cholistan Desert Safari & Camel Ride", "Noor Mahal (Nearby Bahawalpur)", "Desert Jeep Rally Track", "Local Handicrafts & Camel Dance Show"],
+  "Sialkot": ["Iqbal Manzil - Allama Iqbal's House", "Sialkot Fort & Clock Tower", "Head Marala - Chenab River", "Sports Goods Market", "Jinnah Stadium"],
+  "Gujranwala": ["Gujranwala Food Street - BBQ & Tawa Piece", "Nishan-e-Manzil Park", "Gujranwala Museum", "Gondlanwala Food Street", "King Mall"],
+  "Layyah": ["Layyah Fort - Old fort in the center of the city", "Thal Desert - Famous desert of Layyah", "Thal Canal - Canal and picnic spot near the city", "Jinnah Park Layyah - Park for families", "Chowk Azam - Famous bazaar and area", "Jaman Shah - Famous town of Layyah", "Karor Lal Esan - Tehsil, old historical place", "Fatehpur Dargah - Famous place for ziyarat", "Choubara - Tehsil near Thal", "Layyah Museum / Old Haveli - Old havelis"],
+};
+
+function makePlan(){
+  const city = document.getElementById('city').value;
+  const startLoc = document.getElementById('startLocation').value;
+  const days = parseInt(document.getElementById('days').value);
+  const budget = document.getElementById('budget').value;
+  const mode = document.getElementById('travelMode').value;
+  const time = document.getElementById('startTime').value || '09:00';
+  let travelTime = '5 Hours';
+  if(mode === 'Car') travelTime = '4 Hours';
+  if(mode === 'Train') travelTime = '6 Hours';
+  if(mode === 'Bike') travelTime = '6 Hours';
+  if(mode === 'Van') travelTime = '5 Hours';
+
+  let mapLink = 'https://www.google.com/maps/dir/' + startLoc + '/' + city;
+  let cityPlaces = places[city] || ["Main Bazaar & Heritage Sites - " + city, "Local Food Street - " + city, "Historical Places - " + city, "Local Parks & Markets - " + city, "Shopping & Cultural Spots - " + city];
+
+  let html = '<h3>Your ' + days + ' Day Trip to ' + city + '</h3>';
+  html += '<p><b>Route:</b> ' + startLoc + ' → ' + city + '</p>';
+  html += '<p><b>Travel Mode:</b> ' + mode + ' | <b>Start Time:</b> ' + time + ' | <b>Travel Time:</b> ' + travelTime + '</p>';
+  html += '<p><b>Places You Will Visit:</b></p>';
+  for(let i=0; i<days; i++){
+    let place = cityPlaces[i % cityPlaces.length];
+    html += '<p><b>Day ' + (i+1) + ':</b> ' + place + '</p>';
+  }
+  html += '<p><b>Estimated Cost:</b> Rs ' + budget + '</p>';
+  html += '<a class="map-btn" href="' + mapLink + '" target="_blank"> View Route on Google Maps</a>';
+  document.getElementById('result').innerHTML = html;
+}
+</script>
+
+</body>
+</html>
